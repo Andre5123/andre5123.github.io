@@ -751,7 +751,7 @@ function beep(notes, type = "square", vol = 0.06) {
 // Each project opens as a chat window. Edit the words here.
 // the guestbook lives on Atabook (free, no login for visitors). Paste your guestbook's link here;
 // until there is one, the door offers email instead.
-const GUESTBOOK = "";
+const GUESTBOOK = "https://andre5123.atabook.org/";
 const WINDOWS = {
   about: {
     title: "andre - Conversation", icon: "👋", status: "online · first-year CompE @ Waterloo",
