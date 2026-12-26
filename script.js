@@ -749,6 +749,9 @@ function beep(notes, type = "square", vol = 0.06) {
 
 // ================= the messenger windows =================
 // Each project opens as a chat window. Edit the words here.
+// the guestbook lives on Atabook (free, no login for visitors). Paste your guestbook's link here;
+// until there is one, the door offers email instead.
+const GUESTBOOK = "";
 const WINDOWS = {
   about: {
     title: "andre - Conversation", icon: "👋", status: "online · first-year CompE @ Waterloo",
@@ -845,9 +848,10 @@ const WINDOWS = {
     title: "guestbook - Conversation", icon: "📖", status: "leave a note!",
     log: [
       ["you", "can i sign the guestbook?"],
-      ["me", "[fill in: a real guestbook needs a small service. On Neocities you can embed a free one. Until then, email me and i'll add you by hand.]"],
+      ...(GUESTBOOK ? [["me", "yes!! leave a note, it makes my day."]]
+        : [["me", "it's still being set up. email me a note and i'll add you by hand."]]),
     ],
-    actions: [],
+    actions: GUESTBOOK ? [["sign the guestbook →", GUESTBOOK]] : [["email me", "mailto:alhoe@uwaterloo.ca?subject=guestbook"]],
   },
 };
 
