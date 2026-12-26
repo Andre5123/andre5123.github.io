@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posty · andre's room</title>
+  <meta name="description" content="Posty: a voice-commanded delivery rover. 1st of 75 teams at Terminal X26.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="writeup-page">
+  <a class="skip" href="#content">skip to content</a>
+  <header class="bar">
+    <a class="logo" href="../index.html"><span class="gem"></span>andre's room</a>
+    <nav>
+      <a class="pill" href="../index.html#projects">← all projects</a>
+      <a class="pill" href="../resume.pdf">résumé</a>
+    </nav>
+  </header>
+
+  <main id="content" class="writeup">
+    <section class="glass" aria-labelledby="t-overview">
+      <h2 class="glass-title" id="t-overview">posty</h2>
+      <div class="glass-body">
+        <h1>Posty</h1>
+        <p class="tag">1st of 75 teams · Terminal X26</p>
+        <p class="lede">A self-navigating, voice-commanded delivery rover: you tell it where to go and it drives there. Built by my team in just 6 hours at Terminal X26 at TMU, where we placed 1st of 75 teams.</p>
+        <p>For the final pitch, we called Posty in by voice. It drove into the auditorium, up the ramp, and delivered our drinks on stage.</p>
+      </div>
+    </section>
+
+    <section class="glass" aria-labelledby="t-built">
+      <h2 class="glass-title" id="t-built">what i built</h2>
+      <div class="glass-body">
+        <p>I built Posty's SLAM and voice control, and part of the control room app.</p>
+        <ul>
+          <li><strong>SLAM.</strong> 2D lidar SLAM in ROS 2: slam_toolbox for mapping, AMCL for localization on saved maps. I wrote the wheel odometry from the ESP32's encoder counts, lidar scan normalization, per-floor maps, and alignment of SLAM maps to the building's floor plan.</li>
+          <li><strong>Evaluation.</strong> A simulated test matrix (wheel slip, noisy lidar, dynamic obstacles) scoring ATE, drift and map precision/recall. About 0.16 m ATE on the baseline.</li>
+          <li><strong>Voice.</strong> VoiceOS integration over MCP: send Posty to rooms or landmarks saved on its map.</li>
+          <li><strong>Web.</strong> Live SLAM map and landmark saving in the control room (React, rosbridge).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="glass" aria-labelledby="t-photos">
+      <h2 class="glass-title" id="t-photos">photos &amp; video</h2>
+      <div class="glass-body">
+        <div class="gallery">
+          <figure class="photo">
+            <div class="frame mat"><div class="pic"><img src="../images/posty-dashboard.webp" width="1340" height="754" alt="Posty's control-room app: a 3D map built from lidar scans with a red route weaving around walls to a pin"></div></div>
+            <figcaption>Planning a route around obstacles in the control room app (demo mode).</figcaption>
+          </figure>
+          <figure class="photo">
+            <div class="frame mat"><div class="pic">
+              <video poster="../images/posty-hallway.webp" width="960" height="540"
+                autoplay muted loop playsinline preload="metadata" aria-label="Posty driving down a hallway carrying three drink cans, sped up">
+                <source src="../images/posty-driving.webm" type="video/webm">
+                <source src="../images/posty-driving.mp4" type="video/mp4">
+              </video>
+            </div></div>
+            <figcaption>Driving the drinks down the hallway.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass" aria-labelledby="t-links">
+      <h2 class="glass-title" id="t-links">links</h2>
+      <div class="glass-body">
+        <p class="links"><a class="pill" href="https://github.com/cryojs/posty">code &rarr;</a> <a class="pill" href="https://postybot.app">postybot.app &rarr;</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><a href="../index.html">← back to the room</a></p>
+  </footer>
+  <script>
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video[autoplay]").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+else { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }), { threshold: 0.25 });
+  document.querySelectorAll("video[autoplay]").forEach(v => io.observe(v)); }
+  </script>
+</body>
+</html>

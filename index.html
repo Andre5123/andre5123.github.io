@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>andre's room</title>
+  <meta name="description" content="Andre: Computer Engineering at Waterloo. Robots, games, and things that drive themselves around rooms.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">skip to content</a>
+  <header class="bar">
+    <div class="logo"><span class="gem"></span>andre's room</div>
+    <div class="status" title="away message">
+      <span class="dot"></span><span class="away">away message:</span>
+      <i>training gaussians, brb</i>
+    </div>
+    <nav>
+      <a class="pill" href="#about">about</a>
+      <a class="pill" href="#experience">experience</a>
+      <a class="pill" href="#projects">projects</a>
+      <a class="pill" href="#contact">contact</a>
+      <a class="pill" href="resume.pdf">résumé</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stage">
+      <div class="room-stack" id="roomStack">
+        <svg id="room" viewBox="0 0 580 440" role="img" aria-label="Andre's room. Click the things in it."></svg>
+      </div>
+      <p class="hint">✦ click stuff ✦ everything in here is a project ✦</p>
+    </div>
+  </main>
+
+  <!-- everything, straight up: the room above is the fun way in, these panels are the fast way in -->
+  <div id="content" class="content">
+    <section id="about" class="glass wide" aria-labelledby="about-t">
+      <h2 class="glass-title" id="about-t">about me</h2>
+      <div class="glass-body">
+        <div class="hello">
+          <img class="avatar" src="images/andre.webp" width="256" height="256" alt="Andre">
+          <h1>Andre</h1>
+        </div>
+        <p class="lede">First-year Computer Engineering student at the University of Waterloo. I build robots and ML models: a delivery rover, perception for a humanoid, boxing gloves that work as game controllers, a face recognition model trained from scratch. I've also been making Roblox games since 2023, with 415k plays so far.</p>
+        <p class="aside">Lately I've been into 3D vision and robot perception, from SLAM to Gaussian splatting.</p>
+        <p>Looking for a <b>Summer 2027 co-op</b>.</p>
+        <p class="links"><a class="pill" href="resume.pdf">résumé (pdf)</a> <a class="pill" href="https://github.com/Andre5123">github</a> <a class="pill" href="https://www.linkedin.com/in/andre-hoe-264125396/">linkedin</a> <a class="pill" href="mailto:alhoe@uwaterloo.ca">email</a></p>
+      </div>
+    </section>
+
+    <section id="experience" class="glass wide" aria-labelledby="experience-t">
+      <h2 class="glass-title" id="experience-t">experience</h2>
+      <div class="glass-body">
+        <article class="role">
+          <div class="role-head">
+            <h3><a href="projects/watonomous.html">WATonomous Humanoid, Perception Engineer</a></h3>
+            <span class="when">Fall 2026 – now</span>
+          </div>
+          <p class="org">University of Waterloo student design team · senior engineer</p>
+          <div class="role-body">
+            <div>
+              <ul>
+                <li>Built the loop-closure pipeline and incremental iSAM2 backend for the team's SLAM system (ROS 2, GTSAM). On TUM sequences: 20 loop constraints accepted with zero false positives, fr1/room ATE 0.319 m → 0.115 m, ~1 ms per keyframe.</li>
+                <li>Wrote the shuttlecock-tracking ROS node using a TrackNet CNN trained on badminton footage we collected, plus a 3D EKF trajectory-prediction node on RealSense depth (one of our main goals for the humanoid is to get it to play badminton autonomously and return shuttlecocks).</li>
+              </ul>
+              <figure class="photo plot">
+                <div class="frame mat"><div class="pic">
+                  <img src="images/slam-fr1room.webp" width="994" height="394" loading="lazy"
+                    alt="Two top-down plots of the TUM fr1/room camera path. Left: raw visual odometry in red drifts away from the gray ground truth. Right: after loop closure the blue path sits back on the ground truth, with green lines marking the loops found.">
+                  <span class="plot-tag" style="left: 2%;">before: odometry only</span>
+                  <span class="plot-tag" style="left: 52%;">after: with loop closure</span>
+                </div></div>
+                <figcaption>TUM fr1/room, top-down: ground truth in gray, accepted loop closures in green.</figcaption>
+              </figure>
+              <p><a href="projects/watonomous.html">write-up →</a></p>
+            </div>
+            <div class="role-media">
+            <figure class="photo role-shot">
+              <div class="frame mat"><div class="pic">
+                <img src="images/watonomous-team.webp" width="1024" height="768" loading="lazy"
+                  alt="Andre, front left in a navy sweater holding an Intel RealSense camera, with the WATonomous perception team around their humanoid robot">
+              </div></div>
+              <figcaption>The perception team with WATO's humanoid robot.</figcaption>
+            </figure>
+            <figure class="photo role-shot">
+              <div class="frame mat"><div class="pic">
+                <video poster="images/badminton-tracking.jpg" width="960" height="530"
+                  autoplay muted loop playsinline preload="metadata" aria-label="Progress footage: our tracker following a shuttlecock across a badminton court, with a yellow trail behind it">
+                  <source src="images/badminton-tracking.webm" type="video/webm">
+                  <source src="images/badminton-tracking.mp4" type="video/mp4">
+                </video>
+              </div></div>
+              <figcaption>Shuttlecock tracking, progress footage.</figcaption>
+            </figure>
+            </div>
+          </div>
+        </article>
+        <article class="role">
+          <div class="role-head">
+            <h3>Roblox Game Developer</h3>
+            <span class="when">May 2023 – now</span>
+          </div>
+          <p class="org">Independent · founding developer at WadeV (game development group)</p>
+          <ul>
+            <li>Designed and built a procedurally generated pirate/sailing game solo: Perlin-noise island and resource generation, a Gerstner-wave ocean, and real-time boat buoyancy, tilt and wind-based sailing (Luau).</li>
+            <li>415,000 combined plays and 120,000+ Robux in revenue across my games (≈ $527 CAD via DevEx).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="glass wide" aria-labelledby="projects-t">
+      <h2 class="glass-title" id="projects-t">projects</h2>
+      <div class="glass-body proj-grid">
+        <article class="proj">
+          <h3><a href="projects/posty.html">Posty</a></h3>
+          <p class="tag">1st of 75 teams · Terminal X26</p>
+          <p>An autonomous, self-navigating voice-commanded delivery rover: you tell it where to go and it drives there. Built with my team in just 6 hours at Terminal X26 at TMU.</p>
+          <figure class="photo thumb"><div class="frame mat"><div class="pic">
+            <img src="images/posty.webp" width="508" height="381" loading="lazy" alt="Posty: a plywood rover with two wheels, green-taped wiring, and a cardboard tray of drink cans on top">
+          </div></div></figure>
+          <p>My part: Posty's SLAM (lidar mapping and localization in ROS 2), its voice control, and showing the robot's map in the control room app.</p>
+          <p><a href="projects/posty.html">write-up →</a> &nbsp; <a href="https://github.com/cryojs/posty">code →</a></p>
+        </article>
+        <article class="proj">
+          <h3><a href="https://devpost.com/software/keyboard-warrior-pda5eu">Keyboard Warrior</a></h3>
+          <p class="tag">1st place · HackTrent 2026</p>
+          <p>Fifteen-dollar boxing gloves that play fighting games. You shadowbox; IMUs in the gloves plus MediaPipe pose tracking on a webcam feed a random forest ML model that names the move (jab, cross, hook, uppercut, block, slide) and presses its key.</p>
+          <figure class="photo thumb"><div class="frame mat"><div class="pic">
+            <img src="images/boxing.webp" width="703" height="362" loading="lazy" style="object-position: 50% 15%;" alt="Keyboard Warrior: a Street Fighter II round with an inset camera view in the corner labelling the punch it just detected: CROSS">
+          </div></div></figure>
+          <p>My part: the pose estimation, training the random forest model, and streaming the gloves' IMU data to the laptop over WiFi (UDP).</p>
+          <p><a href="https://devpost.com/software/keyboard-warrior-pda5eu">devpost →</a> &nbsp; <a href="https://github.com/kadiralpay08/hack_trent_submission">code →</a></p>
+        </article>
+        <article class="proj">
+          <h3>C-Space</h3>
+          <p class="tag">ECE 198 · for CCCare</p>
+          <p>An exercise station for CCCare's patients. Tap your RFID card, see the exercises your care team prescribed, and dial in the reps you did. It all goes to a website where staff track progress and adjust doses.</p>
+          <figure class="photo thumb"><div class="frame mat"><div class="pic">
+            <img src="images/cspace.webp" width="630" height="300" loading="lazy" style="object-position: 50% 40%;" alt="C-Space: a black 3D-printed station with a blue LCD, BACK and OK buttons, a REPS dial, and a TAP pad for an RFID fob">
+          </div></div></figure>
+          <p>My part: I designed the case in SolidWorks and 3D-printed it over several iterations, and wrote the station's firmware: the buttons, the reps dial, and the screen UI with its rep meter.</p>
+          <p><a href="https://github.com/jchen208208/ECE198-project">code →</a></p>
+        </article>
+        <article class="proj">
+          <h3>Face Recognition Model</h3>
+          <p class="tag">95.97% on LFW</p>
+          <p>A face-embedding model trained from scratch on CASIA-WebFace: MobileFaceNet backbone, ArcFace loss, 256-d L2-normalized embeddings matched by cosine similarity. 95.97% on LFW (official 6,000-pair protocol), 88.7% on held-out identities.</p>
+          <figure class="photo thumb plot"><div class="frame mat"><div class="pic">
+            <img src="images/face-tsne.webp" width="1205" height="574" loading="lazy" style="object-position: 50% 50%;" alt="t-SNE of the face embeddings: points from the same person form tight colored clusters, for identities seen in training (circles) and unseen ones (triangles)">
+          </div></div></figure>
+          <p>Plus a Gradio demo for verification and recognition on your own photos or webcam. PyTorch.</p>
+          <p><a href="https://github.com/Andre5123/facial-recognition-model">code →</a></p>
+        </article>
+        <article class="proj span">
+          <div>
+            <h3>Hand-Digit YOLO</h3>
+            <p class="tag">&gt;90% class accuracy · real-time</p>
+            <p>Real-time finger counting (0–5) on one or two hands from a webcam. A single-pass YOLO-style detector on an ImageNet-pretrained MobileNetV2 (last 50 layers fine-tuned) with a custom YOLO loss, trained on a dataset I captured and annotated across 5 locations, including ~500 negatives. Over 90% class accuracy and 70% IoU coverage. TensorFlow, OpenCV.</p>
+            <p><a href="https://github.com/Andre5123/hand-digit-yolo">code →</a></p>
+          </div>
+          <figure class="photo"><div class="frame mat"><div class="pic">
+            <video poster="images/hand-digit-yolo.jpg" width="640" height="444" autoplay muted loop playsinline preload="metadata" aria-label="Webcam demo: green boxes around hands, each labelled with its finger count and confidence">
+              <source src="images/hand-digit-yolo.mp4" type="video/mp4">
+            </video>
+          </div></div></figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="now" class="glass" aria-labelledby="now-t">
+      <h2 class="glass-title" id="now-t">on the bench right now</h2>
+      <div class="glass-body">
+        <p><b>SplatForge</b>: 3D Gaussian splatting from scratch in PyTorch. Phone video → frames → COLMAP for camera poses and a sparse point cloud → Gaussians initialized from the points and fit through my own differentiable renderer. It reconstructs real scenes now; densification/pruning, spherical harmonics and a CUDA rasterizer are next.</p>
+        <figure class="photo plot">
+          <div class="frame mat"><div class="pic">
+            <img src="images/splat-heldout.webp" width="736" height="860" loading="lazy" alt="Three held-out photos of a water bottle on a desk, above three blurry but recognizable renders of the same views from the fitted Gaussians">
+            <span class="plot-tag" style="left: 2%;">held-out views</span>
+            <span class="plot-tag" style="left: 2%; top: calc(50% + 6px);">my renders</span>
+          </div></div>
+          <figcaption>Still blurry: no densification yet.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="glass" aria-labelledby="contact-t">
+      <h2 class="glass-title" id="contact-t">contact</h2>
+      <div class="glass-body">
+        <ul class="contact">
+          <li>email: <a href="mailto:alhoe@uwaterloo.ca">alhoe@uwaterloo.ca</a></li>
+          <li>linkedin: <a href="https://www.linkedin.com/in/andre-hoe-264125396/">linkedin.com/in/andre-hoe</a></li>
+          <li>code: <a href="https://github.com/Andre5123">github.com/Andre5123</a></li>
+          <li>résumé: <a href="resume.pdf">resume.pdf</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>made by hand in plain html. no templates were harmed.</p>
+    <p><a href="index-98.html">visit the old 98 version</a></p>
+  </footer>
+
+  <div id="tip" role="tooltip" hidden></div>
+  <div id="windows"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

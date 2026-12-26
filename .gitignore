@@ -1,0 +1,8 @@
+# raw footage stays local; the site only uses the cut clips in images/
+/*.mp4
+/*.mov
+/*.MOV
+.DS_Store
+Thumbs.db
+desktop.ini
+images/slam-hallways-clean.webp

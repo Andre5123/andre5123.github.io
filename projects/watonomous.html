@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WATonomous · andre's room</title>
+  <meta name="description" content="WATonomous: a general-purpose humanoid robot, built with the University of Waterloo design team.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="writeup-page">
+  <a class="skip" href="#content">skip to content</a>
+  <header class="bar">
+    <a class="logo" href="../index.html"><span class="gem"></span>andre's room</a>
+    <nav>
+      <a class="pill" href="../index.html#projects">← all projects</a>
+      <a class="pill" href="../resume.pdf">résumé</a>
+    </nav>
+  </header>
+
+  <main id="content" class="writeup">
+    <section class="glass" aria-labelledby="t-overview">
+      <h2 class="glass-title" id="t-overview">watonomous</h2>
+      <div class="glass-body">
+        <h1>WATonomous</h1>
+        <p class="tag">design team · Waterloo</p>
+        <p class="lede">A general-purpose humanoid robot, built with WATonomous, a student design team at the University of Waterloo. One of our main goals for the humanoid is to get it to play badminton autonomously and return shuttlecocks.</p>
+      </div>
+    </section>
+
+    <section class="glass" aria-labelledby="t-built">
+      <h2 class="glass-title" id="t-built">what i do</h2>
+      <div class="glass-body">
+        <p>Senior engineer on the perception team.</p>
+        <ul>
+          <li><strong>SLAM loop closure.</strong> Loop-closure pipeline and incremental iSAM2 backend for the team's SLAM system (ROS 2, GTSAM). On TUM: 20 loop constraints accepted with zero false positives, fr1/room ATE 0.319 m → 0.115 m, ~1 ms per keyframe.</li>
+          <li><strong>Shuttlecock tracking.</strong> Wrote the shuttlecock-tracking ROS node using a TrackNet CNN trained on badminton footage we collected, plus a 3D EKF trajectory-prediction node on RealSense depth.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="glass" aria-labelledby="t-photos">
+      <h2 class="glass-title" id="t-photos">photos &amp; video</h2>
+      <div class="glass-body">
+        <div class="gallery">
+          <figure class="photo wide">
+            <div class="frame mat"><div class="pic">
+              <img src="../images/watonomous-team.webp" width="1024" height="768" loading="lazy"
+                alt="Andre, front left in a navy sweater holding an Intel RealSense camera, with the WATonomous perception team around their humanoid robot">
+            </div></div>
+            <figcaption>The perception team with WATO's humanoid robot.</figcaption>
+          </figure>
+          <figure class="photo wide plot">
+            <div class="frame mat"><div class="pic">
+              <img src="../images/slam-hallways.webp" width="1280" height="452" loading="lazy"
+                alt="Two top-down maps of a synthetic building with identical hallways H1 and H2. Left, appearance-only matching: four magenta false loops bend the corrected path out of shape. Right, the full loop-closure module: no false loops, and the corrected path sits on the true path.">
+            </div></div>
+            <figcaption>Perceptual aliasing test: two identical hallways 36 m apart. Appearance-only matching accepts 4 false loops (magenta) and ATE goes 5.5 m → 9 m. The full module rejects all of them: 5.5 m → 0.28 m.</figcaption>
+          </figure>
+          <figure class="photo wide plot">
+            <div class="frame mat"><div class="pic">
+              <img src="../images/slam-fr1room.webp" width="994" height="394" loading="lazy"
+                alt="Two top-down plots of the TUM fr1/room camera path. Left: raw visual odometry in red drifts away from the gray ground truth. Right: after loop closure the blue path sits back on the ground truth, with green lines marking the loops found.">
+              <span class="plot-tag" style="left: 2%;">before: odometry only</span>
+              <span class="plot-tag" style="left: 52%;">after: with loop closure</span>
+            </div></div>
+            <figcaption>TUM fr1/room, top-down: ground truth in gray, accepted loop closures in green. ATE 0.319 m → 0.115 m.</figcaption>
+          </figure>
+          <figure class="photo wide">
+              <div class="frame mat"><div class="pic">
+                <video poster="../images/badminton-tracking.jpg" width="960" height="530"
+                  autoplay muted loop playsinline preload="metadata" aria-label="Progress footage: our tracker following a shuttlecock across a badminton court, with a yellow trail behind it">
+                  <source src="../images/badminton-tracking.webm" type="video/webm">
+                  <source src="../images/badminton-tracking.mp4" type="video/mp4">
+                </video>
+              </div></div>
+              <figcaption>Shuttlecock tracking, progress footage.</figcaption>
+            </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass" aria-labelledby="t-links">
+      <h2 class="glass-title" id="t-links">links</h2>
+      <div class="glass-body">
+        <p class="links"><a class="pill" href="https://www.watonomous.ca/">WATonomous</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><a href="../index.html">← back to the room</a></p>
+  </footer>
+  <script>
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video[autoplay]").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+else { const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (e.isIntersecting) v.play().catch(() => { v.controls = true; }); else v.pause(); }), { threshold: 0.25 });
+  document.querySelectorAll("video[autoplay]").forEach(v => io.observe(v)); }
+  </script>
+</body>
+</html>
